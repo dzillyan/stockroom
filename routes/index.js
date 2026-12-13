@@ -1,0 +1,21 @@
+const router = require('express').Router();
+const auth = require('../controllers/authController');
+const p = require('../controllers/productController');
+const a = require('../controllers/adminController');
+const { requireLogin, requireAdmin } = require('../middleware/auth');
+router.get('/login', auth.form);
+router.post('/login', auth.login);
+router.use(requireLogin); // everything below is private
+router.post('/logout', auth.logout);
+router.get('/', p.list);
+router.get('/products/new', p.newForm);
+router.post('/products', p.save);
+router.get('/products/:id', p.details);
+router.get('/products/:id/edit', p.editForm);
+router.post('/products/:id', p.save);
+router.post('/products/:id/delete', requireAdmin, p.remove);
+router.get('/admin', requireAdmin, a.page);
+router.post('/admin/users', requireAdmin, a.addUser);
+router.post('/admin/users/:id/role', requireAdmin, a.setRole);
+router.post('/admin/categories', requireAdmin, a.addCategory);
+module.exports = router;

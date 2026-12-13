@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stockroom</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&display=swap"><link rel="stylesheet" href="/style.css"></head><body>
+<header><a class="brand" href="/">Stockroom</a>
+<% if (user) { %><nav><a href="/">Inventory</a><a href="/products/new">Add product</a>
+<% if (user.role === 'admin') { %><a href="/admin">Manage</a><% } %>
+<form method="post" action="/logout"><button>Log out <%= user.username %></button></form></nav><% } %></header><main>
+<% if (flash) { %><p class="note" role="status"><%= flash %></p><% } %>

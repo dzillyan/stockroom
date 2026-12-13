@@ -1,0 +1,15 @@
+<%- include('partials/head') %><h1>Inventory</h1>
+<div class="stats"><a class="stat" href="/">Products<b><%= total %></b></a>
+<a class="stat alert" href="/?low=1">Low on stock<b><%= lowCount %></b></a></div>
+<form class="filters"><input name="q" value="<%= q %>" placeholder="Search name">
+<select name="category"><option value="">All categories</option><% categories.forEach(c => { %>
+<option value="<%= c.id %>" <%= category === c.id ? 'selected' : '' %>><%= c.name %></option><% }) %></select>
+<select name="sort"><% [['name','Name'],['quantity','Lowest stock'],['-price','Highest price']].forEach(([v,t]) => { %>
+<option value="<%= v %>" <%= sort === v ? 'selected' : '' %>><%= t %></option><% }) %></select>
+<label><input type="checkbox" name="low" value="1" <%= low ? 'checked' : '' %>> Low stock</label><button>Apply</button></form>
+<div class="scroll"><table><thead><tr><th>Product</th><th>Category</th><th>Stock</th><th>Price</th></tr></thead><tbody>
+<% products.forEach(p => { %><tr class="<%= p.quantity <= p.reorderLevel ? 'low' : '' %>">
+<td><a href="/products/<%= p.id %>"><%= p.name %></a></td><td><%= p.category?.name %></td>
+<td><%= p.quantity %><%= p.quantity <= p.reorderLevel ? ' (low)' : '' %><span class="meter"><i style="width:<%= Math.min(100, p.quantity / (p.reorderLevel * 3 || 1) * 100) %>%"></i></span></td><td>₱<%= p.price.toFixed(2) %></td></tr><% }) %></tbody></table></div>
+<% if (!products.length) { %><p>No products match. Clear the filters or add one.</p><% } %>
+<%- include('partials/foot') %>

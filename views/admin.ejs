@@ -1,0 +1,10 @@
+<%- include('partials/head') %><h1>Manage</h1><h2>Users</h2>
+<% users.forEach(u => { %><form class="filters" method="post" action="/admin/users/<%= u.id %>/role">
+<b><%= u.username %></b><select name="role"><% ['staff','admin'].forEach(r => { %>
+<option <%= u.role === r ? 'selected' : '' %>><%= r %></option><% }) %></select><button>Change role</button></form><% }) %>
+<form class="stack" method="post" action="/admin/users"><label>Username<input name="username" required></label>
+<label>Password<input type="password" name="password" minlength="8" required></label>
+<label>Role<select name="role"><option>staff</option><option>admin</option></select></label><button>Add user</button></form>
+<h2>Categories</h2><ul><% categories.forEach(c => { %><li><%= c.name %></li><% }) %></ul>
+<form class="filters" method="post" action="/admin/categories"><input name="name" placeholder="New category" required><button>Add category</button></form>
+<%- include('partials/foot') %>

@@ -1,0 +1,8 @@
+<%- include('partials/head') %><h1><%= product.name %></h1>
+<dl><dt>Category</dt><dd><%= product.category?.name %></dd><dt>Quantity</dt><dd><%= product.quantity %></dd>
+<dt>Price</dt><dd>₱<%= product.price.toFixed(2) %></dd><dt>Reorder level</dt><dd><%= product.reorderLevel %></dd>
+<dt>Supplier contact</dt><dd><%= contact %></dd></dl>
+<p><a href="/products/<%= product.id %>/edit">Edit product</a></p>
+<% if (user.role === 'admin') { %><form method="post" action="/products/<%= product.id %>/delete"
+onsubmit="return confirm('Delete this product?')"><button class="danger">Delete product</button></form><% } %>
+<%- include('partials/foot') %>
